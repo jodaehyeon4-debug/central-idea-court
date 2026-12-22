@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d120b">
+<title>중심아이디어 법정</title>
+<style>
+/*@@STYLE@@*/
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- 타이틀 -->
+<section class="screen on" id="sTitle" aria-label="시작 화면">
+  <div class="keyart" aria-hidden="true">
+    <div class="ka-bg"></div><div class="ka-rays"></div>
+    <img class="ka-j" alt=""><img class="ka-s" alt=""><img class="ka-f" alt=""><i class="ka-shade"></i>
+  </div>
+  <div class="tpanel">
+    <h1 class="logo"><small>PYP 어드벤처</small><span>중심아이디어</span> <span>법정</span></h1>
+    <p class="tag">사실은 구슬, 큰 생각은 실. 흩어진 사실을 꿰어 판사를 놀라게 하라!</p>
+    <form class="tform" id="tForm">
+      <label class="fld" for="nameIn"><span>변호인 별명</span><input id="nameIn" maxlength="8" autocomplete="off" placeholder="예: 도토리"></label>
+      <div class="fld" role="group" aria-labelledby="tgL"><span id="tgL">내 학년</span><div class="seg" id="tGrade"><button type="button" data-g="저">1·2학년</button><button type="button" data-g="중">3·4학년</button><button type="button" data-g="고">5·6학년</button></div></div>
+      <p class="note" id="tNote" role="status" aria-live="polite">별명은 이 기기에만 저장돼요. 진짜 이름은 쓰지 마세요.</p>
+      <button class="btn big" id="tStart" type="submit">사무소로 들어가기</button>
+    </form>
+  </div>
+</section>
+
+<!-- 사무소 -->
+<section class="screen" id="sHub" aria-label="변호사 사무소">
+  <header class="desk">
+    <div class="desk-bg" aria-hidden="true"></div>
+    <img class="desk-sq" id="hSq" alt="">
+    <div class="coach" id="hCoach"><p id="hCoachT"></p><button class="lnk" id="hCoachGo"></button></div>
+    <div class="who"><b id="hName"></b><span id="hRank"></span><div class="xp" role="img" id="hXpBar"><i id="hXp"></i></div><small id="hXpt"></small></div>
+    <button class="ico" id="hSet" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
+  </header>
+  <div class="hubin">
+    <div class="heroes">
+      <button class="hero story" id="hStory"></button>
+      <button class="hero free" id="hFree"><span class="hpic" aria-hidden="true"></span><span class="htx"><em>정식 재판</em><b>내 문장으로 재판받기</b><span>우리 단원의 중심아이디어를 써서 판결을 받아요.</span><i class="cta">문장 쓰기</i></span></button>
+    </div>
+    <div class="eps" id="hEps" role="list" aria-label="이야기 재판 사건 목록"></div>
+    <button class="daily" id="hDaily"></button>
+    <h2 class="sec">연습실</h2>
+    <div class="modes" id="hModes"></div>
+    <h2 class="sec">자료실</h2>
+    <div class="shelf">
+      <button data-go="cases"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h6"/></svg><b>판례집</b><small>사실에서 3수준까지</small></button>
+      <button data-go="codex"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h14v-3M9 8h7M9 12h5"/></svg><b>법전</b><small>판결 기준과 규칙</small></button>
+      <button data-go="records"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg><b>내 기록</b><small id="hBadgeN">배지와 성장</small></button>
+      <button data-go="teacher"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 21l4-5 4 5M7 8h6M7 12h9"/></svg><b>선생님 도구</b><small>우리 반 법정 · 의뢰서</small></button>
+    </div>
+  </div>
+</section>
+
+<!-- 법정 -->
+<section class="screen" id="sCourt" aria-label="법정">
+  <div class="stage" id="stage">
+    <div class="cam" id="cam"></div>
+    <div class="fx speed" id="fxSpeed"></div><div class="fx flash" id="fxFlash"></div>
+    <div class="burst" id="fxBurst" aria-hidden="true"><b></b></div>
+    <div class="vcard hidden" id="vCard"></div>
+    <div class="verdict" id="vVerdict" aria-live="assertive"></div>
+    <canvas class="conf" id="conf" aria-hidden="true"></canvas>
+    <div class="black" id="vBlack"><div></div></div>
+    <div class="bar"><button class="tb" id="vBack">← 사무소</button><span class="chipt" id="vChip"></span><span class="grow"></span><span class="lives hidden" id="vLives"></span><button class="tb" id="vSkip">빨리 감기</button></div>
+    <div class="ask hidden" id="qAsk" role="alertdialog" aria-modal="true" aria-labelledby="qT"><div><p id="qT">그만할까요?</p><small>지금 하던 재판은 저장되지 않아요.</small><div class="row"><button class="btn ghost" id="qQuit">사무소로</button><button class="btn" id="qStay">계속하기</button></div></div></div>
+  </div>
+  <div class="dlg" id="dlg">
+    <div class="plate" id="dName"></div>
+    <div class="dtext" id="dText" aria-live="polite"></div>
+    <div class="choices" id="dCh"></div>
+    <button class="tts" id="dTts" aria-label="이 대사 소리 내어 읽기"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+    <i class="next" id="dNext" aria-hidden="true"></i>
+  </div>
+  <div class="board hidden" id="board"></div>
+</section>
+
+<!-- 책(판례집·법전·기록·선생님) -->
+<section class="screen" id="sBook" aria-label="자료실">
+  <header class="bhead"><button class="tb dark" id="bBack">← 사무소</button><h1 id="bTitle"></h1></header>
+  <div class="bbody" id="bBody"></div>
+</section>
+
+<!-- 진술서 -->
+<div class="wrap" id="wWrite"><div class="sheet" role="dialog" aria-labelledby="wTitle">
+  <div class="shead"><h2 id="wTitle" tabindex="-1">진술서</h2><button class="tb dark" id="wCancel">닫기</button></div>
+  <p class="sub" id="wSub"></p>
+  <div class="brief hidden" id="wBrief"></div>
+  <div class="frames hidden" id="wFrames"></div>
+  <label class="sr" for="wText">내 중심아이디어</label>
+  <textarea id="wText" maxlength="200" rows="3"></textarea>
+  <div class="lamps" id="wLamps" aria-live="polite"></div>
+  <div class="tray" id="wTray"></div>
+  <p class="wmsg" id="wMsg" role="alert"></p>
+  <div class="act"><span class="cnt" id="wCnt">0자</span><button class="btn" id="wGo">판결 받기</button></div>
+</div></div>
+
+<!-- 판결문 -->
+<div class="wrap" id="wReport"><div class="sheet rep" role="dialog" aria-label="판결문"><div id="rBody"></div></div></div>
+<!-- 설정·기타 -->
+<div class="wrap" id="wSet"><div class="sheet small" role="dialog" aria-label="설정"><div id="setBody"></div></div></div>
+<div class="wrap" id="wPic"><div class="sheet small" role="dialog" aria-label="판결문 그림"><div id="picBody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+/*@@ASSETS@@*/
+</script>
+<!--@@GAS@@-->
+<script>
+/*@@DATA@@*/
+/*@@STORY@@*/
+/*@@LANG@@*/
+/*@@JUDGE@@*/
+/*@@QR@@*/
+</script>
+<script>
+/*@@APP@@*/
+</script>
+</body>
+</html>
