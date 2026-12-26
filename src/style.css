@@ -320,7 +320,7 @@ html,body,#app{overflow:clip}
 .tabs{z-index:2}.act.r{z-index:5}
 
 .bact .btn:disabled{opacity:1;background:#e8d39a;color:#6b5a48;border-color:#8d7a5c;box-shadow:none}
-.board{background:linear-gradient(rgba(229,209,166,.9),rgba(229,209,166,.95)),var(--pl,none) 50% 50%/cover,#e5d1a6}
+.board{background:linear-gradient(rgba(229,209,166,.66),rgba(229,209,166,.84)),var(--pl,none) 50% 50%/cover,#e5d1a6}
 #sTitle p{text-wrap:balance}
 @media(min-width:760px){.olist .opt{justify-content:center}}
 @media(min-width:760px) and (min-height:700px){.board:not(.hidden){display:flex;flex-direction:column;justify-content:safe center;align-items:center}.board>*{width:100%;flex:none}}
@@ -342,3 +342,5 @@ html,body,#app{overflow:clip}
 }
 @media(min-width:1180px) and (min-height:680px){.olist.one{max-width:900px}.fact{font-size:20px!important;padding:12px 20px!important}}
 @media(min-width:1760px) and (min-height:900px){.board>*{zoom:1.35}}
+/* 넓은 화면: 이름과 등급을 다람쥐와 창문에 겹치지 않게 짙은 명패로 옮김 */
+@media(min-width:760px){.who{left:max(212px,calc(50% - 352px));right:auto;width:360px;top:12px;background:rgba(29,18,11,.86);border:2px solid rgba(246,236,212,.4);border-radius:12px;padding:9px 16px 9px}}
