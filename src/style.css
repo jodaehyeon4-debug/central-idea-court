@@ -312,7 +312,7 @@ details.more{margin-top:4px}details.more summary{min-height:44px;display:flex;al
 #app.calm .act1 img,#app.calm .ka-rays,#app.calm .ka-bg,#app.calm .desk-sq{animation:none}
 
 html,body,#app{overflow:clip}
-.strip{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px;max-width:640px;margin-inline:auto}.strip svg{position:absolute;left:-4%;top:0;width:108%;max-width:none;height:min(24vw,120px);overflow:visible;z-index:1}.strip path{fill:none;stroke:var(--rust);stroke-width:5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s var(--ease) forwards}
+.strip{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px;max-width:640px;margin-inline:auto}.strip svg{position:absolute;left:-4%;top:0;width:108%;max-width:none;height:min(24vw,120px);overflow:visible;z-index:1}.strip path{fill:none;stroke:var(--rust);stroke-width:5;vector-effect:non-scaling-stroke}.strip svg{animation:thr .8s var(--ease) both}@keyframes thr{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px 0 -20px 0)}}
 .strip span{position:relative;z-index:2;display:grid;justify-items:center;gap:6px;font-weight:700;font-size:15px;line-height:1.35;text-align:center}.strip i{width:min(22vw,112px);aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background-size:600% 400%;background-color:var(--card)}
 .fact{background:var(--card);border:2px solid var(--line,#cdb98f);border-radius:10px;padding:10px 14px;font-weight:500}.olist.one{grid-template-columns:1fr!important;max-width:640px;margin-inline:auto}
 @media(max-width:700px){.cls{align-content:start}.votes{align-content:start;grid-auto-rows:max-content}}
@@ -330,3 +330,15 @@ html,body,#app{overflow:clip}
 @media(min-width:560px){.evo{flex-basis:calc(50% - 6px)!important}}
 @media(orientation:landscape) and (max-height:540px){.evo small{display:none}.bact{position:static}.evo .pic{width:36px;height:36px}.act{position:static}}
 #rBody .dm.low i.on,#bBody .dm.low i.on{background:#b57a10}
+
+/* 웨일북·PC 화면: 글과 카드를 크게 (뒷자리나 발표 화면에서도 읽히게) */
+@media(min-width:1180px) and (min-height:680px){
+.dlg>*{max-width:1080px}.plate{left:calc(50% - 540px);font-size:22px;top:-25px}.dtext{font-size:26px;line-height:1.55}.next{right:calc(50% - 536px)}.tts{right:calc(50% - 540px)}
+.dlg .opt{font-size:20px;min-height:66px;padding:10px 20px}.dlg .opt small{font-size:16px}.dlg .vb{font-size:25px;min-height:76px}.dlg .vb small{font-size:16px}
+.board>*{max-width:1120px}.bh .face{width:76px;height:76px}.bh p{font-size:22px;padding:14px 20px}.steps5 b{font-size:17px}
+.ev b{font-size:23px;padding:0 16px}.ev small{font-size:19px;padding:2px 16px 16px}.evg{gap:20px 18px}
+.slot{font-size:22px;min-height:62px;grid-template-columns:90px 1fr}.slot b{font-size:17px}.olist .opt{font-size:20px;padding:14px 18px}.olist .opt small{font-size:16px}
+.strip{max-width:860px}.strip svg{height:150px}.strip i{width:136px}.strip span{font-size:19px}
+}
+@media(min-width:1180px) and (min-height:680px){.olist.one{max-width:900px}.fact{font-size:20px!important;padding:12px 20px!important}}
+@media(min-width:1760px) and (min-height:900px){.board>*{zoom:1.35}}
