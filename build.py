@@ -5,7 +5,7 @@ SKIP = {'hub', 'title'}   # 예전 화면에서만 쓰던 그림
 assets = {f.stem: f'data:{MIME[f.suffix[1:]]};base64,' + base64.b64encode(f.read_bytes()).decode() for f in sorted(pathlib.Path('assets').iterdir()) if f.stem not in SKIP}
 rd = lambda n: (src / n).read_text(encoding='utf-8')
 html = rd('index.html')
-for tag, name in (('STYLE', 'style.css'), ('DATA', 'data.js'), ('STORY', 'story.js'), ('LANG', 'lang.js'), ('JUDGE', 'judge.js'), ('QR', 'qrcode.min.js'), ('APP', 'app.js')):
+for tag, name in (('STYLE', 'style.css'), ('DATA', 'data.js'), ('STORY', 'story.js'), ('LANG', 'lang.js'), ('JUDGE', 'judge.js'), ('QR', 'qrcode.min.js'), ('VOICE', 'voice.js'), ('APP', 'app.js')):
     k = f'/*@@{tag}@@*/'; assert html.count(k) == 1, tag; body = rd(name); assert '</script' not in body.lower(), name; html = html.replace(k, body)
 # GitHub Pages에서는 페이지 주소로 의뢰서 링크를 만들고, ?c= 의뢰서를 읽는다
 PAGES = "<script>if(/\\.github\\.io$/.test(location.hostname)){window.APP_URL=location.origin+location.pathname;window.CASE_PARAM=(new URLSearchParams(location.search).get('c')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,1700)}</script>"
