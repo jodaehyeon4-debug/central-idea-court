@@ -55,7 +55,7 @@ document.addEventListener('visibilitychange', () => { const a = BGM[curBgm]; if 
 const canSpeak = 'speechSynthesis' in window; let lastSay = '';
 function device(t) { if (!canSpeak) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/\[\[|\]\]/g, '').replace(/[…~]/g, ' ')); u.lang = 'ko-KR'; u.rate = 1; const v = speechSynthesis.getVoices().find(x => /^ko/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} }
 // 녹음이 있으면 녹음을, 없으면 '기기 목소리로도 읽기'를 켰거나 단추를 눌렀을 때만 기기 목소리를 쓴다
-const VO = new Audio(); VO.preload = 'auto'; let voN = 0; const clipOf = t => CI_VOICE[t.replace(/[^가-힣0-9]/g, '')], duck = on => { const a = BGM[curBgm]; if (a) a.volume = on ? .1 : .28; };
+const VO = new Audio(); VO.preload = 'auto'; let voN = 0; const clipOf = t => /네가 판사석에 앉아 보아라/.test(t) ? 'vs01' : CI_VOICE[t.replace(/[^가-힣0-9]/g, '')], duck = on => { const a = BGM[curBgm]; if (a) a.volume = on ? .1 : .28; };
 VO.onended = () => duck(false);
 function speak(t, force) { hush(); const c = clipOf(t), dev = force || S.read; if (!c || !(S.voice || dev)) return dev && device(t); const n = voN; VO.src = CI_VO + 'ci_' + c + '.mp3'; duck(true); VO.play().catch(e => { if (n !== voN) return; duck(false); if (dev && e.name !== 'AbortError') device(t); }); }
 const voicing = () => !VO.paused && !VO.ended;

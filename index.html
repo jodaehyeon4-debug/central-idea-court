@@ -1429,6 +1429,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // 녹음한 목소리: 글(한글과 숫자만 남긴 것) → vo/ci_이름.mp3. 깃헙 주소가 아닌 곳(앱스 스크립트)에서는 깃헙의 파일을 부른다
 const CI_VOICE = {
+"좋아이제어떻게를골라보자":"b2",
+"좋아이제그래서를골라보자":"b3",
+"감정과관계를이어서큰생각을세우자먼저무엇이부터":"e1_b1",
+"흔적과옛날의생활을이어서큰생각을세우자먼저무엇이부터":"e2_b1",
+"표현과관점을이어서큰생각을세우자먼저무엇이부터":"e3_b1",
+"열과변화를이어서큰생각을세우자먼저무엇이부터":"e4_b1",
+"역할과연결을이어서큰생각을세우자먼저무엇이부터":"e5_b1",
+"선택과균형을이어서큰생각을세우자먼저무엇이부터":"e6_b1",
 "가시는태어날때부터있었잖아요그런데요즘에만친구가멀어졌다고요": "e1_in3",
 "좋아요까닭을찾으려면먼저사실을모아야해요운동장을둘러볼게요": "e1_in5",
 "같은이야기를하는사실세개를골라실에꿰어보자": "e1_pat_q",
@@ -1754,7 +1762,7 @@ document.addEventListener('visibilitychange', () => { const a = BGM[curBgm]; if 
 const canSpeak = 'speechSynthesis' in window; let lastSay = '';
 function device(t) { if (!canSpeak) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/\[\[|\]\]/g, '').replace(/[…~]/g, ' ')); u.lang = 'ko-KR'; u.rate = 1; const v = speechSynthesis.getVoices().find(x => /^ko/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} }
 // 녹음이 있으면 녹음을, 없으면 '기기 목소리로도 읽기'를 켰거나 단추를 눌렀을 때만 기기 목소리를 쓴다
-const VO = new Audio(); VO.preload = 'auto'; let voN = 0; const clipOf = t => CI_VOICE[t.replace(/[^가-힣0-9]/g, '')], duck = on => { const a = BGM[curBgm]; if (a) a.volume = on ? .1 : .28; };
+const VO = new Audio(); VO.preload = 'auto'; let voN = 0; const clipOf = t => /네가 판사석에 앉아 보아라/.test(t) ? 'vs01' : CI_VOICE[t.replace(/[^가-힣0-9]/g, '')], duck = on => { const a = BGM[curBgm]; if (a) a.volume = on ? .1 : .28; };
 VO.onended = () => duck(false);
 function speak(t, force) { hush(); const c = clipOf(t), dev = force || S.read; if (!c || !(S.voice || dev)) return dev && device(t); const n = voN; VO.src = CI_VO + 'ci_' + c + '.mp3'; duck(true); VO.play().catch(e => { if (n !== voN) return; duck(false); if (dev && e.name !== 'AbortError') device(t); }); }
 const voicing = () => !VO.paused && !VO.ended;
